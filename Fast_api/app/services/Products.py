@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import List,Dict
 from uuid import UUID
 
-products_file = Path("__file__").parent.parent / "data" / "dummy.json"
+products_file = Path("__file__").parent.parent / "data" / "products.json"
 
 def get_products() -> List[Dict]:
     
@@ -38,4 +38,27 @@ def delet_product(id:str ) -> dict:
             return {"Message":"Product has been deleted" ,"data":deleted}
     else:
         return {"Message":"Item not found."}
+    
 
+def change_product(product_id:str,update_data:dict):
+    products = get_products()
+
+    for index,product in enumerate(products):
+        if product_id == product["id"]:
+
+            for key,value in update_data.items():
+                if value is None:
+                    continue
+
+                if isinstance(value,dict) and isinstance(product.get(key),dict):
+                    product[key].update(value)
+                
+                else:
+                    product[key] = value
+
+
+            products[index] = product
+            save_products(products)
+            return product
+        
+    raise ValueError("Product Not Found")

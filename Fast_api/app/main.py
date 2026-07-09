@@ -1,6 +1,6 @@
 from fastapi import FastAPI,HTTPException,Query,Path
-from services.Products import load_products,add_product,delet_product 
-from schema.product import Product
+from services.Products import load_products,add_product,delet_product,change_product 
+from schema.product import Product,UpdateProduct
 from uuid import UUID,uuid4
 from datetime import datetime
 
@@ -83,3 +83,12 @@ def remove_product(product_id:UUID =Path(...,description="Product ID")):
     except Exception as e: 
         raise HTTPException(status_code=400,detail=str(e))
     
+
+@app.put("/product/{product_id}")
+def Update_product(product_id:UUID =Path(...,description="Product UUID"),payload:UpdateProduct=...):
+    try:
+        updated_product = change_product(str(product_id),payload.model_dump(mode="json",exclude_unset=True))
+        return {"Message":"Product has been updated","detail":updated_product}
+
+    except ValueError as e:
+        return HTTPException(status_code=404,detail=str(e))
