@@ -121,7 +121,7 @@ async def query_document_context(
         
         # 3. Initialize the LLM (Using free Llama-3-8b via Groq)
         llm = ChatGroq(
-            model="llama-3.1-8b-instant",
+            model="openai/gpt-oss-20b",
             temperature=0.2, # Low temperature ensures strict factual accuracy based on provided data
             api_key=os.getenv("RAG_PROJECT")
         )
